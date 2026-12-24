@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas Aagi · 117 Languages</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d4203b' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E" />
+  <meta name="description" content="A 3D portrait of Aagi woven from thousands of 'Merry Christmas Aagi' phrases in 117 languages." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;600&family=Noto+Sans+Armenian:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Ethiopic:wght@400;600&family=Noto+Sans+Georgian:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&family=Noto+Sans+Hebrew:wght@400;600&family=Noto+Sans+JP:wght@400;600&family=Noto+Sans+KR:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Khmer:wght@400;600&family=Noto+Sans+Lao:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Myanmar:wght@400;600&family=Noto+Sans+Oriya:wght@400;600&family=Noto+Sans+SC:wght@400;600&family=Noto+Sans+Sinhala:wght@400;600&family=Noto+Sans+TC:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Thai:wght@400;600&family=Noto+Sans:wght@400;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Wax-Heart Envelope Opening & Runaway Prompt -->
+  <div class="env-overlay" id="envOverlay" role="dialog" aria-modal="true" aria-label="A Christmas gift for Aagi">
+    <canvas id="envFx"></canvas>
+    <div class="env-hint-top">✦ tap the heart seal to open ✦</div>
+
+    <div class="env-scene">
+      <div class="envelope" id="envelope">
+        <div class="env-back"></div>
+
+        <div class="env-letter" id="envLetter">
+          <div class="letter-ornament">✦ &nbsp; ❄ &nbsp; ✦</div>
+          <h1 class="letter-title">Merry Christmas Aagi</h1>
+          <p class="letter-sub">do you want your gift?</p>
+          <div class="letter-tease" id="letterTease" aria-live="polite"></div>
+          <div class="letter-actions">
+            <button type="button" class="btn-yes" id="btnYes">Yes! 🎁</button>
+            <button type="button" class="btn-no" id="btnNo">No</button>
+          </div>
+        </div>
+
+        <div class="env-front">
+          <div class="env-fold-left"></div>
+          <div class="env-fold-right"></div>
+          <div class="env-fold-bottom"></div>
+        </div>
+        <div class="env-trim"></div>
+        <div class="env-address">For Aagi ❤️</div>
+
+        <div class="env-flap">
+          <div class="env-flap-outer"></div>
+          <div class="env-flap-inner"></div>
+        </div>
+
+        <button type="button" class="wax-seal" id="waxSeal" aria-label="Open envelope">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="env-footer-note">a little surprise made just for you · 117 languages</div>
+  </div>
+
+  <!-- 3D Typographic Portrait Stage -->
+  <div id="stage">
+    <section class="viewport" id="viewport">
+      <canvas id="gl"></canvas>
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+
+      <div class="chips" id="chips">
+        <span data-from="0">gather</span>
+        <span data-from="3.0">snow</span>
+        <span data-from="5.5">reveal</span>
+        <span data-from="20.0">read</span>
+        <span data-from="30.0">merry</span>
+      </div>
+
+      <div class="controls" id="controls">
+        <button id="skip">skip intro ⏭</button>
+        <button id="overview">overview</button>
+        <button id="replay">↺ replay</button>
+        <button id="openEnv" title="open envelope intro">✉ envelope</button>
+        <button id="fs" title="fullscreen (F)">⤢ fullscreen</button>
+      </div>
+
+      <div class="explore" id="explore">
+        <div class="search">
+          <span class="ico">⌕</span>
+          <input id="q" placeholder="search a language… tamil, hindi, french, 사랑해" autocomplete="off" spellcheck="false" />
+          <div class="results" id="results"></div>
+        </div>
+        <div class="hint">drag to tilt · scroll to zoom · esc = overview · space = replay</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat big"><span id="sent">0</span><small>phrases woven</small></div>
+        <div class="stat"><span id="langs">0</span><small>languages</small></div>
+      </div>
+
+      <div class="spot" id="spot">
+        <div class="spot-k">now reading</div>
+        <div class="spot-lang" id="spotLang"></div>
+        <div class="spot-native" id="spotNative"></div>
+        <div class="spot-mean">= “merry christmas aagi”</div>
+      </div>
+
+      <div class="quote" id="quote">Merry Christmas, Aagi —<br />every language knows how lucky I am to have you.</div>
+
+      <div class="track"><div class="fill" id="progress"></div></div>
+      <div class="timer" id="timer">00:00</div>
+    </section>
+
+    <div class="caption"><span id="capCount">19,500</span> ways to say <em>“merry christmas aagi”</em><span class="sub">one portrait · 117 languages · pure code</span></div>
+
+    <section class="term">
+      <div class="term-head">
+        <span class="tab">~/christmas-aagi</span>
+        <span class="cmd">npm run merry</span>
+        <span class="by">● glowing</span>
+      </div>
+      <div class="log" id="log"></div>
+    </section>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
