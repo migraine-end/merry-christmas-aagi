@@ -140,7 +140,7 @@ function startAmbientFx(canvas) {
   };
 }
 
-export function initEnvelope({ onAccept, startHidden = false }) {
+export function initEnvelope({ onOpen, onAccept, startHidden = false }) {
   const overlay = document.getElementById("envOverlay");
   const envelope = document.getElementById("envelope");
   const seal = document.getElementById("waxSeal");
@@ -161,6 +161,7 @@ export function initEnvelope({ onAccept, startHidden = false }) {
   function openEnvelope() {
     if (state !== "sealed") return;
     state = "opening";
+    onOpen?.();
     overlay.classList.add("is-opening");
     setTimeout(() => {
       if (state !== "opening") return;

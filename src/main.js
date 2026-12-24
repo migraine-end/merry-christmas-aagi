@@ -17,6 +17,7 @@ import { buildPortraitGeometryBuffers, PART_PORTRAIT } from "./portrait/graphics
 import { createPortraitMaterial } from "./portrait/graphics/portraitShaders";
 import { evaluateTimeline, sampleCameraCurve } from "./portrait/graphics/timeline";
 import { initEnvelope } from "./envelope.js";
+import { createSongController } from "./audio.js";
 import { updateUI, buildLog } from "./ui.js";
 
 // ---------------------------------------------------------------- timeline
@@ -126,9 +127,17 @@ async function init() {
   let startClock = () => {};
   let pauseClock = () => {};
 
+  const song = createSongController("./song.mp3");
+  song.bindButton(document.getElementById("envMute"));
+  song.bindButton(document.getElementById("mute"));
+
   const env = initEnvelope({
     startHidden: SKIP_ENV,
+    onOpen: () => {
+      song.play();
+    },
     onAccept: () => {
+      song.play();
       started = true;
       startClock();
     },
@@ -475,6 +484,10 @@ async function init() {
   );
 
   window.addEventListener("keydown", (e) => {
+    if (e.key === "m" || e.key === "M") {
+      if (e.target !== ui.q) song.toggleMute();
+      return;
+    }
     if (env.isActive() || e.target === ui.q) return;
     if (e.code === "Space") { e.preventDefault(); replay(); }
     else if (e.key === "f" || e.key === "F") ui.fs.click();
