@@ -1,6 +1,6 @@
 # Merry Christmas Aagi · 117 Languages
 
-An interactive 3D typographic portrait woven from **19,500** `"Merry Christmas Aagi"` phrases across **117 languages**, preceded by a wax-heart sealed envelope intro with a playful runaway **"No"** button.
+An interactive 3D typographic portrait woven from **13,837** `"Merry Christmas Aagi"` phrases across **117 languages**, preceded by a wax-heart sealed envelope intro with a playful runaway **"No"** button.
 
 ## What's Inside
 - **Envelope Opening & Gift Prompt**: A classic Christmas crimson-and-gold envelope sealed with a pulsing wax heart. Opening it asks *"Merry Christmas Aagi — do you want your gift?"* where **"No"** escapes on hover, tap, or focus so only **"Yes! 🎁"** can be clicked.
